@@ -16,7 +16,6 @@ from testsuite.utils.constants import (
     HTTP_API_PORT,
     MOCKSERVER_INTERNAL_PORT,
     VAULT_PORT,
-    REDIS_PORT,
 )
 
 
@@ -93,9 +92,7 @@ settings = Dynaconf(
         ),
         DefaultValueValidator("vault.token", default="root"),
         DefaultValueValidator("redis.url", default=fetch_redis_url()),
-        DefaultValueValidator(
-            "dragonfly.url", default=fetch_service_ip("dragonfly", protocol="redis", port=REDIS_PORT)
-        ),
+        DefaultValueValidator("dragonfly.url", default=fetch_redis_url("dragonfly")),
         DefaultValueValidator("valkey.url", default=fetch_redis_url("valkey")),
         DefaultValueValidator(
             "prometheus.url",
