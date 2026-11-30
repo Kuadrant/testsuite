@@ -96,7 +96,7 @@ settings = Dynaconf(
         DefaultValueValidator(
             "dragonfly.url", default=fetch_service_ip("dragonfly", protocol="redis", port=REDIS_PORT)
         ),
-        DefaultValueValidator("valkey.url", default=fetch_service_ip("valkey", protocol="redis", port=REDIS_PORT)),
+        DefaultValueValidator("valkey.url", default=fetch_redis_url("valkey")),
         DefaultValueValidator(
             "prometheus.url",
             default=fetch_prometheus_url(),
