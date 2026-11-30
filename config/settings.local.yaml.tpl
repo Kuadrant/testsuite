@@ -7,6 +7,12 @@
 #    password: "CONSOLE_PASSWORD"              # OpenShift console password for UI tests login
 #  tools:
 #    project: "tools"                          # Optional: Kubernetes project, where external tools are located
+#  redis:
+#    url: "rediss://default:PASSWORD@redis.apps.example.com:443"  # Optional override for Route/Secret discovery
+#  valkey:
+#    url: "rediss://default:PASSWORD@valkey.apps.example.com:443"  # Optional override; shares credential-redis
+#  dragonfly:
+#    url: "rediss://default:PASSWORD@dragonfly.apps.example.com:443"  # Optional override; shares credential-redis
 #  keycloak:
 #    url: "KEYCLOAK_URL"
 #    username: "KEYCLOAK_ADMIN_USERNAME"
