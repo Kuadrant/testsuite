@@ -135,6 +135,18 @@ helm install --values values-tools.yaml --wait -g charts/tools-operators
 helm install --values values-tools.yaml --wait --timeout 10m -g charts/tools-instances
 ```
 
+Redis discovery reads the `redis` Route and the `REDIS_USERNAME` / `REDIS_PASSWORD`
+keys from Secret `credential-redis` in the tools namespace. On OpenShift it builds
+`rediss://<username>:<password>@<route-host>:443`, retaining the hostname for TLS SNI.
+Both single-cluster and multi-cluster Limitador storage tests use this URL.
+Limitador must trust the router certificate's issuer; certificate verification is
+not disabled. On non-OpenShift clusters, discovery uses the authenticated internal
+Service URL `redis://<username>:<password>@redis.<tools-namespace>.svc.cluster.local:6379`.
+For multi-cluster tests, the selected endpoint must be reachable from both clusters.
+
+An explicit `redis.url` setting or `KUADRANT_REDIS__URL` environment variable
+overrides discovery. Dragonfly and Valkey continue to use LoadBalancer discovery.
+
 ## Test Requirements
 
 ### Single-cluster tests

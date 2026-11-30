@@ -7,6 +7,8 @@
 #    password: "CONSOLE_PASSWORD"              # OpenShift console password for UI tests login
 #  tools:
 #    project: "tools"                          # Optional: Kubernetes project, where external tools are located
+#  redis:
+#    url: "rediss://default:PASSWORD@redis.apps.example.com:443"  # Optional override for Route/Secret discovery
 #  keycloak:
 #    url: "KEYCLOAK_URL"
 #    username: "KEYCLOAK_ADMIN_USERNAME"

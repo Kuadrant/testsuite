@@ -1,12 +1,14 @@
 """Dynaconf loader for fetching data from tools namespace"""
 
 import logging
+from urllib.parse import quote
 
 import yaml
 from openshift_client import selector, OpenShiftPythonException
 
 from testsuite.kubernetes.config_map import ConfigMap
 from testsuite.kubernetes.service import Service
+from testsuite.utils.constants import HTTPS_PORT, REDIS_PORT
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +68,37 @@ def fetch_service_ip(name, port: int, protocol: str = "http", namespace: str = N
                 return f"{protocol}://{ip}:{port}"
         except Exception:  # pylint: disable=broad-exception-caught
             logger.warning("Unable to fetch route %s from tools", name)
+            return None
+
+    return _fetcher
+
+
+def fetch_redis_url():
+    """Discover Redis's authenticated Route URL or in-cluster Service URL."""
+
+    def _fetcher(settings, _):
+        try:
+            cluster = settings["tools"]
+            secret = cluster.get_secret("credential-redis")
+            username, password = secret["REDIS_USERNAME"], secret["REDIS_PASSWORD"]
+            if not username or not password:
+                raise ValueError("Redis credentials must not be empty")
+
+            if "route.openshift.io/v1" in cluster.do_action("api-versions").out():
+                route = cluster.get_route("redis")
+                if "tls" not in route.model.spec or route.model.spec.tls.termination != "passthrough":
+                    raise ValueError("Redis requires a TLS passthrough Route")
+                endpoint = f"{route.model.spec.host}:{HTTPS_PORT}"
+                protocol = "rediss"
+            else:
+                if not cluster.service_exists("redis"):
+                    raise ValueError("Redis Service is missing")
+                endpoint = f"redis.{cluster.project}.svc.cluster.local:{REDIS_PORT}"
+                protocol = "redis"
+
+            return f"{protocol}://{quote(username, safe='')}:{quote(password, safe='')}@{endpoint}"
+        except Exception:  # pylint: disable=broad-exception-caught
+            logger.warning("Unable to discover Redis connection from tools Route/Service and credential-redis Secret")
             return None
 
     return _fetcher

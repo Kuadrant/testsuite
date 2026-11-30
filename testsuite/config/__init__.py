@@ -3,7 +3,14 @@
 from dynaconf import Dynaconf, Validator
 
 from testsuite.utils import hostname_to_ip
-from testsuite.config.tools import fetch_route, fetch_service, fetch_secret, fetch_service_ip, fetch_prometheus_url
+from testsuite.config.tools import (
+    fetch_route,
+    fetch_service,
+    fetch_secret,
+    fetch_service_ip,
+    fetch_prometheus_url,
+    fetch_redis_url,
+)
 from testsuite.utils.constants import (
     OTEL_COLLECTOR_PORT,
     HTTP_API_PORT,
@@ -85,7 +92,7 @@ settings = Dynaconf(
             "vault.url", default=fetch_service_ip("vault", protocol="http", port=VAULT_PORT, namespace="tools-vault")
         ),
         DefaultValueValidator("vault.token", default="root"),
-        DefaultValueValidator("redis.url", default=fetch_service_ip("redis", protocol="redis", port=REDIS_PORT)),
+        DefaultValueValidator("redis.url", default=fetch_redis_url()),
         DefaultValueValidator(
             "dragonfly.url", default=fetch_service_ip("dragonfly", protocol="redis", port=REDIS_PORT)
         ),
