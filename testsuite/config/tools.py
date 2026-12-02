@@ -1,12 +1,14 @@
 """Dynaconf loader for fetching data from tools namespace"""
 
 import logging
+from urllib.parse import quote
 
 import yaml
 from openshift_client import selector, OpenShiftPythonException
 
 from testsuite.kubernetes.config_map import ConfigMap
 from testsuite.kubernetes.service import Service
+from testsuite.utils.constants import REDIS_PORT
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +68,33 @@ def fetch_service_ip(name, port: int, protocol: str = "http", namespace: str = N
                 return f"{protocol}://{ip}:{port}"
         except Exception:  # pylint: disable=broad-exception-caught
             logger.warning("Unable to fetch route %s from tools", name)
+            return None
+
+    return _fetcher
+
+
+def fetch_redis_url(name="redis"):
+    """Discover an authenticated Redis-compatible LoadBalancer Service URL."""
+
+    def _fetcher(settings, _):
+        try:
+            cluster = settings["tools"]
+            secret = cluster.get_secret("credential-redis")
+            username, password = secret["REDIS_USERNAME"], secret["REDIS_PASSWORD"]
+            if not username or not password:
+                raise ValueError("Redis credentials must not be empty")
+
+            host = cluster.get_service(name).external_ip
+            if not host:
+                raise ValueError(f"{name} LoadBalancer address is missing")
+            if ":" in host:
+                host = f"[{host}]"
+
+            return f"redis://{quote(username, safe='')}:{quote(password, safe='')}@{host}:{REDIS_PORT}"
+        except (ValueError, OpenShiftPythonException):
+            logger.warning(
+                "Unable to discover %s connection from tools LoadBalancer Service and credential-redis Secret", name
+            )
             return None
 
     return _fetcher
