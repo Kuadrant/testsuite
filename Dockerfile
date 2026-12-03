@@ -44,6 +44,7 @@ ENV KUBECONFIG=/run/kubeconfig \
     resultsdir=/test-run-results
 
 RUN make poetry-no-dev && \
+	chmod -R u+w $HOME/.cache && \
 	rm -Rf $HOME/.cache/*
 
 ENTRYPOINT [ "make" ]
