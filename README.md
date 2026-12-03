@@ -14,7 +14,7 @@ This repository contains end-to-end (E2E) tests for the [Kuadrant](https://kuadr
 
 ### Local Development
 * [Python 3.11+](https://www.python.org/downloads/) and [Poetry](https://python-poetry.org/docs/)
-* [kubectl](https://kubernetes.io/docs/tasks/tools/) or [oc](https://docs.redhat.com/en/documentation/openshift_container_platform/4.11/html/cli_tools/openshift-cli-oc) (OpenShift CLI)
+* [kubectl](https://kubernetes.io/docs/tasks/tools/) or [oc](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/cli_tools/openshift-cli-oc) (OpenShift CLI)
 * [CFSSL](https://github.com/cloudflare/cfssl)
 * [git](https://git-scm.com/downloads)
 * Access to one or more Kubernetes clusters with Kuadrant already deployed

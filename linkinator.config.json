@@ -1,0 +1,11 @@
+{
+	"skip": [
+		"http://127.0.0.1:9090",
+		"https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/cli_tools/openshift-cli-oc",
+		"https://github.com/Kuadrant/helm-charts-olm/blob/main/README.md"
+	],
+	"recurse": true,
+	"directoryListing": true,
+	"markdown": true
+}
+
