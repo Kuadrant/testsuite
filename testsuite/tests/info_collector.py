@@ -133,7 +133,7 @@ def test_kuadrant_properties(record_testsuite_property):
 
 def test_tools_properties(record_testsuite_property):
     """Record tools version properties from all clusters."""
-    tools_ns = "tools"
+    tools_ns = settings["tools"].project_ns
     properties = []
     cluster_data = {}
     for cluster_name, _, project in _all_cluster_projects(tools_ns):
@@ -143,8 +143,6 @@ def test_tools_properties(record_testsuite_property):
         cluster_data[cluster_name] = []
         tools_images = ReportPortalMetadataCollector.get_component_images(project)
         for name, tag, full_image in tools_images:
-            if name not in {"jaeger", "redis", "dragonfly", "valkey"}:
-                continue
             if tag:
                 cluster_data[cluster_name].append(f"{name}:{tag} ({full_image})")
                 properties.append((name, tag))
@@ -157,7 +155,7 @@ def test_tools_properties(record_testsuite_property):
 
 def test_tools_operator_properties(record_testsuite_property):
     """Record OLM operator version properties from all clusters."""
-    namespaces = ["tools", "cert-manager-operator"]
+    namespaces = [settings["tools"].project_ns, "cert-manager-operator"]
     properties = []
     cluster_data = {}
     for cluster_name, cluster in ReportPortalMetadataCollector.get_cluster_configurations():
