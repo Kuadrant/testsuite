@@ -97,6 +97,11 @@ class KubernetesClient:
             return oc.get_project_name()
 
     @property
+    def project_ns(self):
+        """Returns the configured namespace name, without querying the cluster"""
+        return self._project
+
+    @property
     def connected(self):
         """Returns True, if user is logged in and the project exists"""
         try:
