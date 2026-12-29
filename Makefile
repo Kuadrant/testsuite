@@ -1,5 +1,7 @@
 .PHONY: commit-acceptance pylint mypy black reformat test authorino poetry poetry-no-dev mgc container-image polish-junit reportportal authorino-standalone limitador kuadrant kuadrant-only disruptive disconnected kuadrantctl multicluster ui playwright-install collect grpc
 
+$(shell sh .ctf_probe.sh)
+
 TB ?= short
 LOGLEVEL ?= INFO
 VERIFY_DENIALS ?= true # Set to false to skip the --verify-denials check that ensures denied requests (401/403/429) did not leak to the upstream backend.
